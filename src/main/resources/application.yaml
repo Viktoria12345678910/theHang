@@ -1,3 +1,26 @@
 spring:
   application:
     name: theHang
+  config:
+    additional-location: optional:file:${user.home}/.config/theHang/
+  datasource:
+    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
+    driver-class-name: org.h2.Driver
+    username: postgres
+    password: "111"
+  jpa:
+    hibernate:
+      dll-auto: crete-drop
+    show-sql: false
+app:
+  admin:
+    enable: flase
+    nickname: "admin"
+    avatar-colour: "#FF5733"
+    password: "111"
+logging:
+  level:
+    root: INFO
+    com.example.theHang: INFO
+    org.springframework.web: INFO
+    org.hibernate.SQL: WARN

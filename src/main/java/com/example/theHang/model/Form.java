@@ -1,27 +1,24 @@
-package com.example.theHang.model
+package com.example.theHang.model;
 
-import lombok.AccessLevel
 import lombok.Getter;
 import lombok.Setter;
 
-import jakarta.persistance.*;
-import java.util.List;
+import jakarta.persistence.*;
+import java.util.Optional;
 
 @Entity
 public class Form{
   @Id
-  @GeneratedValue(strategy = GenerationStrategy.IDENTITY)
+  @GeneratedValue(strategy = GenerationType.IDENTITY)
   @Getter @Setter private Long id;
 
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "creator_id", nullable = false)
-  @JsonIgnore
-  private UserProfile creator;
+  @Getter @Setter private UserProfile creator;
   
   @ManyToOne(fetch = FetchType.LAZY)
   @JoinColumn(name = "answerer_id", nullable = false)
-  @JsonIgnore
-  private UserProfile answerer;
+  @Getter @Setter private UserProfile answerer;
 
   public Form(){}
 

@@ -1,10 +1,12 @@
-package com.example.theHang.model
+package com.example.theHang.model;
 
-import lombok.AccessLevel
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
-import jakarta.persistance.*;
+import jakarta.persistence.*;
+import com.example.theHang.model.Role;
+import java.util.Optional;
 import java.util.List;
 
 @Entity
@@ -20,9 +22,19 @@ public class UserProfile {
 
   @Getter @Setter private String avatarColour;
 
-  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
-  @Getter @Setter List<Accessory> accessories;
+  @Getter @Setter private String passwordHash;
 
+  @OneToMany(mappedBy = "user", cascade = CascadeType.ALL, orphanRemoval = true)
+  @Getter @Setter private List<Accessory> accessories;
+
+  @Enumerated(EnumType.STRING)
+  @Column(nullable = false)
+  @Getter @Setter private Role role = Role.USER;
+
+  @OneToOne
+  @JoinColumn(name = "room_id")
+  @Getter @Setter private Room room;
+  
   public UserProfile() {}
 
   public UserProfile(String nickname, boolean perm, String avatarColour, List<Accessory> accessories){
