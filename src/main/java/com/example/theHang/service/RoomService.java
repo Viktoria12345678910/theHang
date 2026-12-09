@@ -14,11 +14,16 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import com.example.theHang.model.Player;
 
 @Service
 public class RoomService {
 
     private final RoomRepository roomRepository;
+    private Map<String, Player> activePlayers = new ConcurrentHashMap<>();
 
     public RoomService(RoomRepository roomRepository) {
         this.roomRepository = roomRepository;
@@ -79,5 +84,42 @@ public class RoomService {
     @Transactional
     public void deleteRoom(Long roomId) {
         roomRepository.deleteById(roomId);
+    }
+
+    public void addPlayer(Player player){
+      if(player != null && player.getSessionId != null){
+        activePlayers.put(player.getSessionId, player);
+      }
+    }
+
+    public Optional<Player> getPlayer(Long sessionId){
+      return Optional.ofNullable(activePlayers.get(sessionId));
+    }
+
+    public Optional<Player> removePlayer(String sessionId) {
+        if (sessionId == null) {
+            return Optional.empty();
+        }
+        return Optional.ofNullable(activePlayers.remove(sessionId));
+    }
+
+    public Optional<String> switchRoom(String sessionId, String newRoomId) {
+        Player player = activePlayers.get(sessionId);
+        if (player == null) {
+            return Optional.empty();
+        }
+        String oldRoomId = player.getRoomId();
+        player.setRoomId(newRoomId);
+        return Optional.ofNullable(oldRoomId);
+    }
+
+    public void updatePosition(String sessionId, String roomId, double x, double y, double z, double rotation) {
+        Player player = activePlayers.get(sessionId);
+        if (player != null && roomId.equals(player.getRoomId())) {
+            player.setX(x);
+            player.setY(y);
+            player.setZ(z);
+            player.setRotation(rotation);
+        }
     }
 }

@@ -17,8 +17,6 @@ public class UserProfile {
 
   @Column(unique = true, nullable = false)
   @Getter @Setter private String nickname;
-  
-  @Getter @Setter private boolean perm;
 
   @Getter @Setter private String avatarColour;
 
