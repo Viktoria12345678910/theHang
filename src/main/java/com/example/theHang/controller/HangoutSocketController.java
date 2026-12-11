@@ -8,8 +8,11 @@ import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.messaging.simp.SimpMessageHeaderAccessor;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
+import org.springframework.messaging.simp.SimpMessageType;
 
 import java.util.Map;
+import java.util.List;
+import com.example.theHang.dto.PlayerSnapshot;
 
 @Controller
 public class HangoutSocketController {
@@ -87,6 +90,32 @@ public class HangoutSocketController {
                             player.getX(), player.getY(), player.getZ(), player.getRotation(), player.getAvatarConfig())
             );
         });
+      }
+
+    private void sendRoomSnapshot(Long sessionId, Long roomId) {
+      List<PlayerSnapshot> occupants = roomService.getPlayersInRoom(roomId).stream()
+            .filter(p -> !sessionId.equals(p.getSessionId()))
+            .map(p -> new PlayerSnapshot(
+                    p.getSessionId(),
+                    p.getNickname(),
+                    p.getX(),
+                    p.getY(),
+                    p.getZ(),
+                    p.getRotation(),
+                    p.getAvatarConfig()
+            ))
+            .toList();
+
+      SimpMessageHeaderAccessor headers = SimpMessageHeaderAccessor.create(SimpMessageType.MESSAGE);
+      headers.setSessionId(String.valueOf(sessionId));
+      headers.setLeaveMutable(true);
+
+      messagingTemplate.convertAndSendToUser(
+            String.valueOf(sessionId),
+            "/queue/room-snapshot",
+            new RoomSnapshotEvent("SNAPSHOT", roomId, occupants),
+            headers.getMessageHeaders()
+      );
     }
 
     public record JoinRequest(String nickname, Map<String, Object> avatarConfig, Long homeRoomId) {}
@@ -103,5 +132,10 @@ public class HangoutSocketController {
             int z,
             int rotation,
             Map<String, Object> avatarConfig
+    ) {}
+    public record RoomSnapshotEvent(
+        String type,
+        Long roomId,
+        List<PlayerSnapshot> players
     ) {}
 }

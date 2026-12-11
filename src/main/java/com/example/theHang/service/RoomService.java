@@ -15,6 +15,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import java.util.Map;
+import java.util.List;
 import java.util.Optional;
 import java.util.concurrent.ConcurrentHashMap;
 import com.example.theHang.model.Player;
@@ -96,7 +97,14 @@ public class RoomService {
       return Optional.ofNullable(activePlayers.get(sessionId));
     }
 
-    public Optional<Player> removePlayer(String sessionId) {
+    public List<Player> getPlayersInRoom(Long roomId) {
+      if (roomId == null) return List.of();
+      return activePlayers.values().stream()
+            .filter(p -> roomId.equals(p.getCurrentRoomId()))
+            .toList();
+    }
+
+    public Optional<Player> removePlayer(Long sessionId) {
         if (sessionId == null) {
             return Optional.empty();
         }
