@@ -35,7 +35,6 @@ public class AdminBootstrapConfig {
                         UserProfile created = new UserProfile();
                         created.setNickname(props.nickname());
                         created.setAvatarColour(props.avatarColour());
-                        created.setPerm(true);
                         created.setRole(Role.USER);
                         return userRepository.save(created);
                     });

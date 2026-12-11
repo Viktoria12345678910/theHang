@@ -7,7 +7,6 @@ import java.util.List;
 public record UserProfileDTO(
         Long id,
         String nickname,
-        boolean perm,
         String avatarColour,
         List<AccessoryDTO> accessories
 
@@ -19,7 +18,6 @@ public record UserProfileDTO(
         return new UserProfileDTO(
                 user.getId(),
                 user.getNickname(),
-                user.isPerm(),
                 user.getAvatarColour(),
                 accessoryDtos
         );

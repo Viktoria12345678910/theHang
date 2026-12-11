@@ -13,7 +13,6 @@ public class UserAccountFactory {
     UserProfile guest = new UserProfile();
     guest.setNickname(nickname);
     guest.setAvatarColour(avatarColour);
-    guest.setPerm(false);
     guest.setRole(Role.USER);
     attachDefaultRoom(guest);
     return guest;
@@ -23,10 +22,8 @@ public class UserAccountFactory {
     UserProfile user = new UserProfile();
     user.setNickname(nickname);
     user.setAvatarColour(avatarColour);
-    user.setPerm(true);
     user.setRole(Role.USER);
     attachDefaultRoom(user);
-    //need to load room from db
     return user;
   }
 

@@ -8,19 +8,19 @@ import java.util.Map;
 
 public class Player {
  @Getter @Setter Long sessionId;
- @Getter @Setter Long roomId;
+ @Getter @Setter Long homeRoomId;
  @Getter @Setter Long currentRoomId;
- @Getter @Setter Long x;
- @Getter @Setter Long y;
- @Getter @Setter Long z;
- @Getter @Setter Long rotation;
+ @Getter @Setter int x;
+ @Getter @Setter int y;
+ @Getter @Setter int z;
+ @Getter @Setter int rotation;
  @Getter @Setter String nickname;
  @Getter @Setter private Map<String, Object> avatarConfig;
 
- public Player(Long sessionId, Long roomId, Long currentRoomId, Long x, Long y, Long z, Long rotation, String nickname, Map<String, Object> avatarConfig){
+ public Player(Long sessionId, Long homeRoomId, Long currentRoomId,  String nickname, Map<String, Object> avatarConfig, int x, int y, int z, int rotation){
   this.sessionId = sessionId;
-  this.roomId = roomId;
-  this.currentRoomId = currentRoomId != null ? currentRoomId : roomId;
+  this.homeRoomId = homeRoomId;
+  this.currentRoomId = currentRoomId;
   this.x = x;
   this.y = y;
   this.z = z;

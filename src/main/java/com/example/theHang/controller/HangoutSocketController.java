@@ -24,14 +24,14 @@ public class HangoutSocketController {
 
     @MessageMapping("/room/{roomId}/join")
     public void handleJoin(
-            @DestinationVariable String roomId,
+            @DestinationVariable Long roomId,
             @Payload JoinRequest request,
             SimpMessageHeaderAccessor headerAccessor
     ) {
-        String sessionId = headerAccessor.getSessionId();
+        Long sessionId = Long.valueOf(headerAccessor.getSessionId());
         if (sessionId == null) return;
 
-        Player player = new Player(sessionId, request.nickname(), roomId, request.avatarConfig());
+        Player player = new Player(sessionId, request.homeRoomId(), roomId, request.nickname(), request.avatarConfig(), 0, 0, 0, 0);
         roomService.addPlayer(player);
 
         messagingTemplate.convertAndSend(
@@ -42,15 +42,15 @@ public class HangoutSocketController {
 
     @MessageMapping("/room/{roomId}/move")
     public void handleMove(
-            @DestinationVariable String roomId,
+            @DestinationVariable Long roomId,
             @Payload MoveRequest request,
             SimpMessageHeaderAccessor headerAccessor
     ) {
-        String sessionId = headerAccessor.getSessionId();
+        Long sessionId = Long.valueOf(headerAccessor.getSessionId());
         if (sessionId == null) return;
 
         roomService.getPlayer(sessionId).ifPresent(player -> {
-            if (roomId.equals(player.getRoomId())) {
+            if (roomId.equals(player.getCurrentRoomId())) {
                 roomService.updatePosition(sessionId, roomId, request.x(), request.y(), request.z(), request.rotation());
                 messagingTemplate.convertAndSend(
                         "/topic/room/" + roomId,
@@ -66,42 +66,42 @@ public class HangoutSocketController {
             @Payload SwitchRoomRequest request,
             SimpMessageHeaderAccessor headerAccessor
     ) {
-        String sessionId = headerAccessor.getSessionId();
-        String targetRoom = request.targetRoom();
-        if (sessionId == null || targetRoom == null || targetRoom.isBlank()) return;
+        Long sessionId = Long.valueOf(headerAccessor.getSessionId());
+        Long targetRoomId = request.targetRoomId();
+        if (sessionId == null || targetRoomId == null || targetRoomId <= 0) return;
 
         roomService.getPlayer(sessionId).ifPresent(player -> {
-            String previousRoom = roomService.switchRoom(sessionId, targetRoom).orElse(null);
+            Long previousRoomId = roomService.switchRoom(sessionId, targetRoomId).orElse(null);
 
-            if (previousRoom != null && !previousRoom.equals(targetRoom)) {
+            if (previousRoomId != null && !previousRoomId.equals(targetRoomId)) {
                 messagingTemplate.convertAndSend(
-                        "/topic/room/" + previousRoom,
-                        new RoomEvent("LEAVE", sessionId, player.getNickname(), previousRoom, targetRoom,
+                        "/topic/room/" + previousRoomId,
+                        new RoomEvent("LEAVE", sessionId, player.getNickname(), previousRoomId, targetRoomId,
                                 player.getX(), player.getY(), player.getZ(), player.getRotation(), null)
                 );
             }
 
             messagingTemplate.convertAndSend(
-                    "/topic/room/" + targetRoom,
-                    new RoomEvent("JOIN", sessionId, player.getNickname(), targetRoom, previousRoom,
+                    "/topic/room/" + targetRoomId,
+                    new RoomEvent("JOIN", sessionId, player.getNickname(), targetRoomId, previousRoomId,
                             player.getX(), player.getY(), player.getZ(), player.getRotation(), player.getAvatarConfig())
             );
         });
     }
 
-    public record JoinRequest(String nickname, Map<String, Object> avatarConfig) {}
-    public record MoveRequest(double x, double y, double z, double rotation) {}
-    public record SwitchRoomRequest(String targetRoom) {}
+    public record JoinRequest(String nickname, Map<String, Object> avatarConfig, Long homeRoomId) {}
+    public record MoveRequest(int x, int y, int z, int rotation) {}
+    public record SwitchRoomRequest(Long targetRoomId) {}
     public record RoomEvent(
             String type,
-            String sessionId,
+            Long sessionId,
             String nickname,
-            String roomId,
-            String otherRoomId,
-            double x,
-            double y,
-            double z,
-            double rotation,
+            Long roomId,
+            Long otherRoomId,
+            int x,
+            int y,
+            int z,
+            int rotation,
             Map<String, Object> avatarConfig
     ) {}
 }

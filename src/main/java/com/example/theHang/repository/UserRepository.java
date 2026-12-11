@@ -14,7 +14,6 @@ import java.util.List;
 @Repository
 public interface UserRepository extends JpaRepository<UserProfile, Long>, JpaSpecificationExecutor<UserProfile> {
   Optional<UserProfile> findByNickname(String nickname);
-  List<UserProfile> findByPerm(boolean perm);
   List<UserProfile> findByAvatarColour(String colour);
   List<UserProfile> findByAccessories(Accessory accessory);
   Page<UserProfile> findByAvatarColour(String colour, Pageable pageable);

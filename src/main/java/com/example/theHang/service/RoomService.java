@@ -23,7 +23,7 @@ import com.example.theHang.model.Player;
 public class RoomService {
 
     private final RoomRepository roomRepository;
-    private Map<String, Player> activePlayers = new ConcurrentHashMap<>();
+    private Map<Long, Player> activePlayers = new ConcurrentHashMap<>();
 
     public RoomService(RoomRepository roomRepository) {
         this.roomRepository = roomRepository;
@@ -87,8 +87,8 @@ public class RoomService {
     }
 
     public void addPlayer(Player player){
-      if(player != null && player.getSessionId != null){
-        activePlayers.put(player.getSessionId, player);
+      if(player != null && player.getSessionId() != null){
+        activePlayers.put(player.getSessionId(), player);
       }
     }
 
@@ -103,19 +103,19 @@ public class RoomService {
         return Optional.ofNullable(activePlayers.remove(sessionId));
     }
 
-    public Optional<String> switchRoom(String sessionId, String newRoomId) {
+    public Optional<Long> switchRoom(Long sessionId, Long newRoomId) {
         Player player = activePlayers.get(sessionId);
         if (player == null) {
             return Optional.empty();
         }
-        String oldRoomId = player.getRoomId();
-        player.setRoomId(newRoomId);
+        Long oldRoomId = player.getCurrentRoomId();
+        player.setCurrentRoomId(newRoomId);
         return Optional.ofNullable(oldRoomId);
     }
 
-    public void updatePosition(String sessionId, String roomId, double x, double y, double z, double rotation) {
+    public void updatePosition(Long sessionId, Long roomId, int x, int y, int z, int rotation) {
         Player player = activePlayers.get(sessionId);
-        if (player != null && roomId.equals(player.getRoomId())) {
+        if (player != null && roomId.equals(player.getCurrentRoomId())) {
             player.setX(x);
             player.setY(y);
             player.setZ(z);

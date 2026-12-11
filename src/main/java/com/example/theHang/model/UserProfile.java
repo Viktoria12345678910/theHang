@@ -35,9 +35,8 @@ public class UserProfile {
   
   public UserProfile() {}
 
-  public UserProfile(String nickname, boolean perm, String avatarColour, List<Accessory> accessories){
+  public UserProfile(String nickname, String avatarColour, List<Accessory> accessories){
     this.nickname = nickname;
-    this.perm = perm;
     this.avatarColour = avatarColour;
     this.accessories = accessories;
   }
