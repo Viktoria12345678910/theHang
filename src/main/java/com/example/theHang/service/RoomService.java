@@ -1,6 +1,7 @@
 package com.example.theHang.service;
 
 import com.example.theHang.dto.PageResponse;
+import com.example.theHang.dto.DefaultRoom;
 import com.example.theHang.dto.RoomDTO;
 import com.example.theHang.dto.UpdateRoomRequest;
 import com.example.theHang.model.Room;
@@ -58,17 +59,39 @@ public class RoomService {
     public RoomDTO updateRoom(Long id, UpdateRoomRequest request) {
         Room room = roomRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFoundException("Room not found: " + id));
-        room.setWallColour(request.wallColour());
+        String wallColour = request.wallColour();
+        room.setWallColour(wallColour);
         Room saved = roomRepository.save(room);
         return RoomDTO.fromEntity(saved);
+    }
+
+    @Transactional
+    @CachePut(cacheNames = "rooms", key = "#id")
+    public RoomDTO updateRoomByOwnerId(Long ownerId, UpdateRoomRequest request) {
+        Room room = roomRepository.findByOwnerId(ownerId)
+                .orElseThrow(() -> new EntityNotFoundException("Room not found: " + ownerId));
+        String wallColour = request.wallColour();
+        room.setWallColour(wallColour);
+        Room saved = roomRepository.save(room);
+        return RoomDTO.fromEntity(saved);
+    }
+
+    @Transactional
+    public RoomDTO resetRoom(Long roomId){
+      Room room = roomRepository.findById(roomId)
+        .orElseThrow(() -> new EntityNotFoundException("Room not found: "+roomId));
+      room.setWallColour(DefaultRoom.DEFAULT_WALL_COLOUR);
+      return RoomDTO.fromEntity(room);
     }
 
     @Transactional(readOnly = true)
     @Cacheable(cacheNames = "rooms", key = "#roomId")
     public RoomDTO getRoomById(Long roomId) {
-        Room room = roomRepository.findById(roomId)
-                .orElseThrow(() -> new EntityNotFoundException("Room not found: " + roomId));
-        return RoomDTO.fromEntity(room);
+      if (roomId == null) {
+        throw new IllegalArgumentException("Room id must not be null");
+      }
+      Room room = roomRepository.findById(roomId).orElseThrow(() -> new EntityNotFoundException("Room not found: " + roomId));
+      return RoomDTO.fromEntity(room);
     }
 
     @CachePut(cacheNames = "rooms", key = "#result.id()")

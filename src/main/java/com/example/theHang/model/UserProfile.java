@@ -29,7 +29,7 @@ public class UserProfile {
   @Column(nullable = false)
   @Getter @Setter private Role role = Role.USER;
 
-  @OneToOne
+  @OneToOne(cascade = CascadeType.ALL, orphanRemoval = true)
   @JoinColumn(name = "room_id")
   @Getter @Setter private Room room;
   

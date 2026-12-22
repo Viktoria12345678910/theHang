@@ -11,6 +11,7 @@ import java.util.List;
 
 @Repository
 public interface FormRepository extends JpaRepository<Form, Long>, JpaSpecificationExecutor<Form> {
-  List<Form> findByCreator(UserProfile creator);
-  List<Form> findByAnswerer(UserProfile Answerer);
+  Page<Form> findByCreator_IdAndAnswerer_Id(Long creatorId, Long answererId, Pageable pageable);
+  Page<Form> findByCreator_Id(Long creatorId, Pageable pageable);
+  Page<Form> findByAnswerer_Id(Long answererId, Pageable pageable);
 }

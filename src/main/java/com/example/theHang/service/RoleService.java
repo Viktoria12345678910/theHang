@@ -7,6 +7,7 @@ import jakarta.persistence.EntityNotFoundException;
 import org.springframework.cache.annotation.CachePut;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import java.util.Optional;
 
 @Service
 public class RoleService {
@@ -44,5 +45,13 @@ public class RoleService {
 
         target.setRole(newRole);
         return userRepo.save(target);
+    }
+
+    @Transactional(readOnly = true)
+    public Role showRole(Long userId){
+      UserProfile user = userRepo.findById(userId)
+        .orElseThrow(() -> new EntityNotFoundException("usr not found: "+userId));
+      Role role = user.getRole();
+      return role;
     }
 }

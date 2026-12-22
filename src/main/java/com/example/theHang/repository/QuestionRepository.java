@@ -13,4 +13,6 @@ import java.util.List;
 public interface QuestionRepository extends JpaRepository<Question, Long>, JpaSpecificationExecutor<Question> {
   List<Question> findByQuestionContainsIgnoreCase(String question);
   List<Question> findByForm(Form form);
+  List<Question> findByFormId(Long formId);
+  Page<Question> findByQuestionContainingIgnoreCase(String question, Pageable pageable);
 }

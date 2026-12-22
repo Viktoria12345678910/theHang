@@ -1,0 +1,62 @@
+39 endpoints in total: 36 HTTP REST endpoints and 3 STOMP message mappings.
+
+AccessoryController.java (6)
+
+* GET /api/accessories
+* GET /api/accessories/{id}
+* POST /api/accessories
+* PATCH /api/accessories/{id}
+* DELETE /api/accessories/{id}
+* PUT /api/accessories/{accessoryId}/users/{userId}
+
+FormController.java (14)
+
+* GET /api/forms
+* GET /api/forms/{formId}
+* POST /api/forms
+* PATCH /api/forms/{formId}
+* DELETE /api/forms/{formId}
+* GET /api/forms/{formId}/questions
+* GET /api/forms/questions/search
+* POST /api/forms/{formId}/questions
+* PATCH /api/forms/{formId}/questions/{questionId}
+* DELETE /api/forms/{formId}/questions/{questionId}
+* GET /api/forms/{formId}/questions/{questionId}/answers
+* POST /api/forms/{formId}/questions/{questionId}/answers
+* PATCH /api/forms/answers/{answerId}
+* DELETE /api/forms/answers/{answerId}
+
+FurnitureController.java (5)
+
+* GET /api/furniture
+* GET /api/furniture/{id}
+* POST /api/rooms/{roomId}/furniture
+* PATCH /api/furniture/{id}
+* DELETE /api/furniture/{id}
+
+HangoutSocketController.java (3 STOMP)
+
+* MESSAGE /app/room/{roomId}/join
+* MESSAGE /app/room/{roomId}/move
+* MESSAGE /app/room/switch
+
+RoleController.java (1)
+
+* PATCH /api/users/{id}/role
+
+RoomController.java (6)
+
+* GET /api/rooms
+* GET /api/rooms/{id}
+* GET /api/rooms/owner/{ownerId}
+* PATCH /api/rooms/{id}
+* PATCH /api/rooms/owner/{ownerId}
+* PATCH /api/rooms/{Id}/reset
+
+UserController.java (5)
+
+* POST /api/users
+* GET /api/users
+* GET /api/users/{id}
+* PATCH /api/users/{id}
+* DELETE /api/users/{id}

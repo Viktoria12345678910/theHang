@@ -20,6 +20,10 @@ public class Answer{
   @JoinColumn(name = "question_id", nullable = false)
   @Getter @Setter private Question question;
 
+  @ManyToOne(fetch = FetchType.LAZY)
+  @JoinColumn(name = "answerer_id", nullable = false)
+  @Getter @Setter private UserProfile answerer;
+
   public Answer(){}
 
   public Answer(String answer, Question question){

@@ -1,0 +1,201 @@
+
+## AccessoryController (`/api/accessories`)
+
+GET `http://localhost:8080/api/accessories`
+GET `http://localhost:8080/api/accessories?type=hat&pattern=striped&colour=%23FFB703&page=0&size=10&sort=id,asc`
+GET `http://localhost:8080/api/accessories/1`
+
+POST `http://localhost:8080/api/accessories`
+
+{
+  "type": "hat",
+  "colours": ["#FFB703", "#023047"],
+  "pattern": "striped"
+}
+
+
+PATCH `http://localhost:8080/api/accessories/1`
+
+{
+  "type": "glasses",
+  "colours": ["#000000"],
+  "pattern": "solid"
+}
+
+DELETE `http://localhost:8080/api/accessories/1`
+
+PUT `http://localhost:8080/api/accessories/1/users/1`
+
+## FormController (`/api/forms`)
+
+GET `http://localhost:8080/api/forms`
+GET `http://localhost:8080/api/forms?creatorId=1&answererId=2&page=0&size=10&sort=id,asc`
+GET `http://localhost:8080/api/forms/1`
+
+POST `http://localhost:8080/api/forms`
+
+{
+  "creatorId": 1,
+  "answererId": 2
+}
+
+PATCH `http://localhost:8080/api/forms/1`
+
+{
+  "creatorId": 1,
+  "answererId": 3
+}
+
+
+DELETE `http://localhost:8080/api/forms/1`
+
+GET `http://localhost:8080/api/forms/1/questions`
+GET `http://localhost:8080/api/forms/questions/search?q=favorite&page=0&size=10&sort=id,asc`
+
+POST `http://localhost:8080/api/forms/1/questions`
+
+{
+  "question": "What is your favorite color?"
+}
+
+PATCH `http://localhost:8080/api/forms/1/questions/1`
+
+{
+  "question": "What is your favorite hangout spot?"
+}
+
+
+DELETE `http://localhost:8080/api/forms/1/questions/1`
+
+GET `http://localhost:8080/api/forms/1/questions/1/answers`
+
+POST `http://localhost:8080/api/forms/1/questions/1/answers`
+
+{
+  "answererId": 2,
+  "answer": "Cafe"
+}
+
+
+PATCH `http://localhost:8080/api/forms/answers/1`
+
+{
+  "answer": "Park"
+}
+
+DELETE `http://localhost:8080/api/forms/answers/1`
+
+## FurnitureController
+
+GET `http://localhost:8080/api/furniture
+GET `http://localhost:8080/api/furniture?roomId=1&type=sofa&colour=%233B82F6&page=0&size=10&sort=id,asc`
+GET `http://localhost:8080/api/furniture/1`
+
+POST `http://localhost:8080/api/rooms/1/furniture`
+
+{
+  "type": "sofa",
+  "colour": "#3B82F6",
+  "x": 2.0,
+  "y": 0.0,
+  "z": -1.5,
+  "rotation": 1.57
+}
+
+PATCH `http://localhost:8080/api/furniture/1`
+
+{
+  "type": "sofa",
+  "colour": "#FF5733",
+  "x": 3.0,
+  "y": 0.0,
+  "z": -1.0,
+  "rotation": 0.0
+}
+
+DELETE `http://localhost:8080/api/furniture/1`
+
+## RoleController (`/api/users`)
+
+PATCH `http://localhost:8080/api/users/2/role`
+
+{
+  "role": "MODERATOR"
+}
+
+*(Valid roles: `USER`, `MODERATOR`, `ADMIN`)
+
+
+## RoomController (`/api/rooms`)
+
+GET `http://localhost:8080/api/rooms`
+GET `http://localhost:8080/api/rooms?page=0&size=10&sort=wallColour,asc&sort=id,desc`
+GET `http://localhost:8080/api/rooms/1`
+GET `http://localhost:8080/api/rooms/owner/1`
+
+PATCH `http://localhost:8080/api/rooms/1`
+
+{
+  "wallColour": "#F5E6CC"
+}
+
+PATCH `http://localhost:8080/api/rooms/owner/1`
+
+{
+  "wallColour": "#E0FBFC"
+}
+
+PATCH `http://localhost:8080/api/rooms/1/reset`
+
+## UserController (`/api/users`)
+
+POST `http://localhost:8080/api/users`
+
+{
+  "nickname": "CatPlayer",
+  "avatarColour": "#FFB703",
+  "permanent": true
+}
+
+GET `http://localhost:8080/api/users` *(optional: `?page=0&size=10&sort=id,asc`)*
+GET `http://localhost:8080/api/users/1`
+
+PATCH `http://localhost:8080/api/users/1`
+
+{
+  "nickname": "NewNick",
+  "avatarColour": "#023047"
+}
+
+DELETE `http://localhost:8080/api/users/1`
+
+## HangoutSocketController (WebSocket / STOMP)
+
+*Connect URL in Insomnia (WebSocket Request):* `ws://localhost:8080/ws`
+*Subscribe to:* `/topic/room/1` and `/user/queue/room-snapshot`
+
+MESSAGE `/app/room/1/join`
+
+{
+  "nickname": "CatPlayer",
+  "homeRoomId": "1",
+  "avatarConfig": {
+    "color": "#FFB703",
+    "accessory": "glasses"
+  }
+}
+
+MESSAGE `/app/room/1/move`
+
+{
+  "x": 2.5,
+  "y": 0.0,
+  "z": -1.0,
+  "rotation": 1.57
+}
+
+MESSAGE `/app/room/switch`
+
+{
+  "targetRoom": "Cafe"
+}

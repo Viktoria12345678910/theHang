@@ -50,9 +50,19 @@ public class RoomController {
             @ApiResponse(responseCode = "200", description = "Room found"),
             @ApiResponse(responseCode = "404", description = "Room not found")
     })
-    @GetMapping("/room/{id}")
-    public ResponseEntity<PageResponse<RoomDTO>> getRoomById(Long roomId){
-      return ResponseEntity.ok(roomService.getRoomById(rooId));
+    @GetMapping("/{id}")
+    public ResponseEntity<RoomDTO> getRoomById(@PathVariable("id") Long roomId){
+      return ResponseEntity.ok(roomService.getRoomById(roomId));
+    }
+
+    @Operation(summary = "Get a room by owner Id")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Room found"),
+            @ApiResponse(responseCode = "404", description = "Room not found")
+    })
+    @GetMapping("/owner/{ownerId}")
+    public ResponseEntity<RoomDTO> getRoomByOwnerId(@PathVariable("ownerId") Long ownerId){
+      return ResponseEntity.ok(roomService.getRoomByOwnerId(ownerId));
     }
 
     @PatchMapping("/{id}")
@@ -62,10 +72,28 @@ public class RoomController {
             @ApiResponse(responseCode = "404", description = "Room not found")
     })
     public ResponseEntity<RoomDTO> updateRoom(
-        @PathVariable @Positive Long id,
+        @PathVariable @Positive Long roomId,
         @Valid @RequestBody UpdateRoomRequest request
       ) {
-          return ResponseEntity.ok(roomService.updateRoom(id, request));
+          return ResponseEntity.ok(roomService.updateRoom(roomId, request));
       }
 
+    @PatchMapping("/owner/{ownerId}")
+    @ApiResponses({
+            @ApiResponse(responseCode = "200", description = "Room updated"),
+            @ApiResponse(responseCode = "400", description = "Invalid wall colour format"),
+            @ApiResponse(responseCode = "404", description = "Room not found")
+    })
+    public ResponseEntity<RoomDTO> updateRoomByOwnerId(
+        @PathVariable("ownerId") @Positive Long ownerId,
+        @Valid @RequestBody UpdateRoomRequest request
+      ) {
+          return ResponseEntity.ok(roomService.updateRoomByOwnerId(ownerId, request));
+      }
+
+    @PatchMapping("{Id}/reset")
+    public ResponseEntity<RoomDTO> resetRoom(@PathVariable("id") @Positive Long roomId){
+      return ResponseEntity.ok(roomService.resetRoom(roomId));
+    }
 }
+

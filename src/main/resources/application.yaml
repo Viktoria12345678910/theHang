@@ -4,17 +4,17 @@ spring:
   config:
     additional-location: optional:file:${user.home}/.config/theHang/
   datasource:
-    url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1
-    driver-class-name: org.h2.Driver
-    username: postgres
+    url: jdbc:postgresql://localhost:5432/game_db
+    driver-class-name: org.postgresql.Driver
+    username: cheshyrka
     password: "111"
   jpa:
     hibernate:
-      dll-auto: crete-drop
+      ddl-auto: update
     show-sql: false
 app:
   admin:
-    enable: flase
+    enable: false
     nickname: "admin"
     avatar-colour: "#FF5733"
     password: "111"

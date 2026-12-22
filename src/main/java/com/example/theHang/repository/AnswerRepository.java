@@ -13,4 +13,5 @@ import java.util.List;
 public interface AnswerRepository extends JpaRepository<Answer, Long>, JpaSpecificationExecutor<Answer> {
   List<Answer> findByAnswerContainingIgnoreCase(String anwer);
   List<Answer> findByQuestion(Question question);
+  List<Answer> findByQuestionId(Long questionId);
 }

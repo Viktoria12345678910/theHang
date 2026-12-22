@@ -2,12 +2,13 @@ package com.example.theHang.factory;
 
 import com.example.theHang.model.Role;
 import com.example.theHang.model.Room;
+import com.example.theHang.dto.DefaultRoom;
 import com.example.theHang.model.UserProfile;
+import com.example.theHang.service.UserService;
 import org.springframework.stereotype.Component;
 
 @Component
 public class UserAccountFactory {
-  private static final String DEFAULT_WALL_COLOUR = "#F5E6CC";
 
   public UserProfile createGuest(String nickname, String avatarColour){
     UserProfile guest = new UserProfile();
@@ -29,7 +30,7 @@ public class UserAccountFactory {
 
   private void attachDefaultRoom(UserProfile owner){
     Room room = new Room();
-    room.setWallColour(DEFAULT_WALL_COLOUR);
+    room.setWallColour(DefaultRoom.DEFAULT_WALL_COLOUR);
     room.setOwner(owner);
     owner.setRoom(room);
   }
