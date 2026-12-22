@@ -1,6 +1,3 @@
-Here is a ready-to-use `README.md` for **theHang** that you can drop into the root of your project and adjust for any endpoint paths or field names that differ in your final code.
-
-```markdown
 # theHang
 
 Backend service for **theHang**, a multiplayer 3D hangout space (rooms, parks, cafes) built with **Spring Boot**, **WebSocket (STOMP)**, and **Spring Data JPA**. It supports guest sessions alongside persistent profiles, room customization, furniture placement, friend questionnaires, and role-based access.
@@ -67,5 +64,3 @@ Paginated list endpoints accept standard query parameters such as `page`, `size`
 
 * **Persistent State vs. Live Sessions:** JPA entities (`UserProfile`, `Room`, `Furniture`, `Accessory`, `Form`, `Question`, `Answer`) and DTO `record`s represent persisted application data, while `RoomService` tracks active `Player` session state (session ID, current room, home room, coordinates, rotation, avatar state) in memory for low-latency updates.
 * **Project Structure:** Organized into `config`, `controller`, `dto`, `model`, `repository`, and `service` packages under `com.example.theHang`.
-
-```
